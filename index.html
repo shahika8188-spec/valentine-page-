@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffd1dc;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 30px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #ff007f;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff007f;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ccc;
+      position: relative;
+    }
+
+    #thankYou {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST CARD -->
+  <div class="card" id="mainCard">
+    <h2>Will you be my Valentine? 💖</h2>
+    <button id="yesBtn">Yes 💗</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <!-- THANK YOU CARD -->
+  <div class="card" id="thankYou">
+    <h2>Thank you my love ❤️</h2>
+    <p>
+      Thank you for choosing me and making me your Valentine.<br><br>
+
+      I know I’ve hurt you before — more than I ever should have —  
+      and I am truly sorry for every moment that caused you pain.<br><br>
+
+      You still choosing me means more to me than words can ever explain.  
+      It tells me that somewhere in your heart,  
+      you still believe in us.<br><br>
+
+      I promise to be better.  
+      To listen more.  
+      To understand you more.  
+      And to love you the way you truly deserve.<br><br>
+
+      Thank you for not giving up on me…  
+      Thank you for not giving up on us 💕<br><br>
+
+      I love you.
+    </p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const mainCard = document.getElementById("mainCard");
+    const thankYou = document.getElementById("thankYou");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * 180 - 90;
+      const y = Math.random() * 180 - 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      mainCard.style.display = "none";
+      thankYou.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
